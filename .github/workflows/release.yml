@@ -1,6 +1,7 @@
-# Push a tag such as v1.0.0 to build installers for Windows, macOS and Linux as a draft release.
+# Actions, Release, Run workflow: builds installers for Windows, macOS and Linux as a draft release.
+# The version comes from src-tauri/tauri.conf.json. Publishing the draft creates the tag.
 name: Release
-on: { push: { tags: ["v*"] } }
+on: { workflow_dispatch: {} }
 permissions: { contents: write }
 jobs:
   build:
@@ -24,4 +25,4 @@ jobs:
       - run: npm ci
       - uses: tauri-apps/tauri-action@v0
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        with: { tagName: "${{ github.ref_name }}", releaseName: "Local File Organizer ${{ github.ref_name }}", releaseDraft: true, args: "${{ matrix.args }}" }
+        with: { tagName: "v__VERSION__", releaseName: "Local File Organizer v__VERSION__", releaseDraft: true, args: "${{ matrix.args }}" }
