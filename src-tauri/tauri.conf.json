@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Local File Organizer",
+  "version": "1.0.0",
+  "identifier": "io.github.localfileorganizer",
+  "build": { "beforeDevCommand": "npm run dev:web", "devUrl": "http://localhost:1420", "beforeBuildCommand": "npm run build:web", "frontendDist": "../dist" },
+  "app": {
+    "windows": [{ "title": "Local File Organizer", "width": 1120, "height": 760, "minWidth": 760, "minHeight": 520 }],
+    "security": { "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost" }
+  },
+  "bundle": { "active": true, "targets": "all", "category": "Utility", "shortDescription": "Organize messy folders with preview and undo", "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"] }
+}

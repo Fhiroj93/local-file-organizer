@@ -1,0 +1,12 @@
+name: Something doesn't work
+description: Report a problem
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened?, description: Remove personal details from text and screenshots. }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Steps to see it, placeholder: "1. Open...\n2. Click..." }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Version and system, placeholder: "1.0.0, Windows 11, Chrome" }
