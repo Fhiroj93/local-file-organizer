@@ -47,15 +47,27 @@ pub fn check_root(root: &Path) -> Result<PathBuf> {
     }
     let plain = strip_verbatim(&real);
     let lower = plain.to_string_lossy().to_lowercase().replace('\\', "/");
-    let unix = ["/etc", "/usr", "/bin", "/sbin", "/lib", "/boot", "/dev", "/proc", "/sys", "/system", "/library", "/applications"];
     let win = ["windows", "program files", "program files (x86)", "programdata"];
     let is_home = dirs::home_dir().and_then(|h| std::fs::canonicalize(h).ok()).is_some_and(|h| h == real);
-    let in_unix = !cfg!(windows) && unix.iter().any(|p| lower == *p || lower.starts_with(&format!("{p}/")));
+    let in_unix = !cfg!(windows) && is_unix_system(&lower);
     let in_win = cfg!(windows) && lower.split('/').nth(1).is_some_and(|d| win.contains(&d));
     if real.parent().is_none() || is_home || in_unix || in_win {
         return Err(Error::Protected(plain));
     }
     Ok(plain)
+}
+
+/// Expects a resolved path in lower case.
+fn is_unix_system(path: &str) -> bool {
+    // On macOS /etc and /var are links into /private, so the resolved path starts there.
+    let path = match path.strip_prefix("/private") {
+        Some("") => return true,
+        Some(rest) if rest.starts_with('/') => rest,
+        _ => path,
+    };
+    let inside = ["/etc", "/usr", "/bin", "/sbin", "/lib", "/boot", "/dev", "/proc", "/sys", "/system", "/library", "/applications", "/var/db", "/var/root", "/var/lib"];
+    // Temporary folders live below /var on macOS and are fine to tidy, /var itself is not.
+    path == "/var" || inside.iter().any(|p| path == *p || path.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
 }
 
 /// Windows canonical paths start with \\?\, which other programs may not accept.
@@ -83,4 +95,14 @@ pub fn scan(root: &Path, include_subfolders: bool, skip_folders: &[String]) -> R
         .collect();
     files.sort_by(|a, b| a.path.cmp(&b.path));
     Ok(files)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::is_unix_system;
+    #[test]
+    fn knows_system_folders_behind_macos_links() {
+        for p in ["/private", "/private/etc", "/private/etc/ssh", "/private/var", "/private/var/db", "/etc", "/usr/lib", "/system/library"] { assert!(is_unix_system(p), "{p}"); }
+        for p in ["/private/var/folders/ab/t/x", "/users/me/downloads", "/home/me/etc", "/privateer", "/etcetera", "/tmp/x"] { assert!(!is_unix_system(p), "{p}"); }
+    }
 }
