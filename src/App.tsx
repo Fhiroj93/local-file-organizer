@@ -55,7 +55,7 @@ export default function App() {
         {TABS.map((t) => <button key={t} id={`tab-${t}`} role="tab" aria-selected={t === tab} aria-controls="panel" tabIndex={t === tab ? 0 : -1} onClick={() => { setTab(t); setError(""); setNote(""); }}>{t}</button>)}
       </div>
       <main id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-        {isDemo && <p className="demo">Demo with made-up files. Run the desktop app to organize real ones.</p>}
+        {isDemo && <p className="demo">Demo with made-up files. A website can't move files on your computer, so <a href="https://github.com/Fhiroj93/local-file-organizer/releases/latest" target="_blank" rel="noreferrer">download the desktop app</a> to organize real ones.</p>}
         {error && <p className="error" role="alert">{error}</p>}
         <p className="note" role="status">{busy || note}</p>
         {!folder && !busy && <div className="empty"><h1>Choose a folder to start</h1><p>Downloads and Desktop are good places to begin. You see every change before it happens.</p><button className="primary" onClick={choose}>Choose folder</button></div>}
