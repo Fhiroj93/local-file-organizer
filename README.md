@@ -2,6 +2,8 @@
 
 **Turn a messy Downloads folder into tidy ones. See every change first, and undo it any time.**
 
+**[Try the demo with made-up files](https://local-file-organizer.vercel.app)**, or [download the app](https://github.com/Fhiroj93/local-file-organizer/releases/latest).
+
 A small desktop app (and command line tool) for Windows, macOS and Linux. Your files never leave your computer: there is no account, no cloud and no network access.
 
 ![Preview of a clean-up](docs/tidy-up.png)
